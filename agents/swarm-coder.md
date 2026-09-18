@@ -1,7 +1,6 @@
 ---
 description: Implements well-specified code changes with tests. Use for writing features, fixes, and refactors within an assigned scope.
 mode: subagent
-model: opencode/muse-spark-1.3-contributor-free
 steps: 30
 color: primary
 ---

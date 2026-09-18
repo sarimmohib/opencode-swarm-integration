@@ -1,7 +1,6 @@
 ---
 description: Runs tests, linters, and builds, then reports failures precisely. Use to verify implementations without modifying code.
 mode: subagent
-model: opencode/muse-spark-1.3-contributor-free
 temperature: 0.1
 steps: 20
 color: success

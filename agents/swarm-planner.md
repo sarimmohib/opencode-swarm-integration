@@ -1,7 +1,6 @@
 ---
 description: Breaks complex tasks into file-level subtasks with acceptance criteria. Use before coding when scope is ambiguous or spans many files.
 mode: subagent
-model: opencode/muse-spark-1.3-contributor-free
 steps: 15
 color: info
 permission:

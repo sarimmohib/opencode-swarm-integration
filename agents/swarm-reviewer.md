@@ -1,7 +1,6 @@
 ---
 description: Reviews implementations for correctness, security, and conventions. Returns an APPROVED or CHANGES NEEDED verdict. Use after code changes.
 mode: subagent
-model: opencode/muse-spark-1.3-contributor-free
 temperature: 0.1
 steps: 15
 color: warning

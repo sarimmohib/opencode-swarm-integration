@@ -2,7 +2,7 @@
 
 Multi-agent swarm kit for [opencode](https://opencode.ai): one orchestrator primary agent, four specialized subagents, three skills, and a `/team` command. Inspired by Kimi's **Agent Swarm**, CrewAI's hierarchical crews, ZCode's subagents, and NVIDIA's supervisor/expert pattern — implemented with opencode's **native** subagents (no extra frameworks, no extra dependencies, no extra cost).
 
-Works with **any provider/model**. The files ship pinned to `opencode/muse-spark-1.3-contributor-free` (free tier); `install.sh` can re-pin everything to your model, or delete the `model:` lines to inherit your configured default.
+Works with **any provider/model**. Default: every agent **inherits your current session model** (no `model:` pins), so orchestrator and subagents run whatever you're running. `install.sh` can optionally pin models per role.
 
 ## What's inside
 
@@ -26,9 +26,13 @@ Works with **any provider/model**. The files ship pinned to `opencode/muse-spark
 
 ```bash
 git clone https://github.com/sarimmohib/opencode-swarm-integration.git /tmp/opencode-swarm-integration
-bash /tmp/opencode-swarm-integration/install.sh
-# optional: re-pin all agents to your model instead of the free default:
+bash /tmp/opencode-swarm-integration/install.sh   # default: inherit your current model
+# optional pins:
 # bash /tmp/opencode-swarm-integration/install.sh --model anthropic/claude-sonnet-4-6
+# bash /tmp/opencode-swarm-integration/install.sh \
+#   --orchestrator-model anthropic/claude-opus-4-6 \
+#   --subagent-model anthropic/claude-haiku-4-6 \
+#   --subagent-variant low
 ```
 
 Then:
@@ -53,8 +57,19 @@ Manual install (no script): copy `agents/*.md` → `~/.config/opencode/agents/`,
 
 ## Adapting to your provider/model
 
-- **Use your own model:** run `install.sh --model provider/model-id`, or delete every `model:` line in `agents/*.md` to inherit your configured default (subagents then also inherit the parent session's model variant).
-- **Free-tier (Zen) users:** keep `model: opencode/muse-spark-1.3-contributor-free`. No token needed — the built-in provider sends `Bearer public` + session headers automatically.
+`install.sh` flags (per-role flags win over `--model`):
+
+| Flag | Effect |
+|---|---|
+| *(none)* | **Default.** No pins — orchestrator and subagents inherit your current session model (and variant). Recommended. |
+| `--model M` | Pin **all** agents to `M` (e.g. `opencode/muse-spark-1.3-contributor-free`). |
+| `--orchestrator-model M` | Pin only the orchestrator (e.g. a strong model for planning/delegation). |
+| `--subagent-model M` | Pin only the 4 workers (e.g. a fast/cheap model for execution). Combine with the above for split roles. |
+| `--variant V` / `--orchestrator-variant V` / `--subagent-variant V` | Reasoning effort (`minimal\|low\|medium\|high\|xhigh`, provider-dependent). Only applies to **pinned** agents — inherited agents always follow your session variant, and a pinned agent whose model differs from your session model uses its default variant. |
+
+Notes:
+
+- **Free-tier (Zen) users:** you need nothing — inherit mode picks up your session model automatically (including variants like `xhigh`). No token needed; the built-in provider sends `Bearer public` + session headers itself. Prefer `--subagent-model` with a light model if you want to spare quota on workers.
 - **Keep the `bash` tool available to every agent** (see warning below). `edit: deny` is fine and encouraged for reviewer/tester/planner.
 
 ## ⚠️ Known gotcha (verified live, opencode 1.18.31, Zen free tier)

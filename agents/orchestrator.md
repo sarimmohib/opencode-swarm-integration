@@ -1,7 +1,6 @@
 ---
 description: Orchestrates parallel subagent teams for complex tasks. Use for multi-file features, refactors, or research+implement+review workflows.
 mode: primary
-model: opencode/muse-spark-1.3-contributor-free
 color: accent
 permission:
   task:
