@@ -1,0 +1,22 @@
+// Optional base-model block for opencode.jsonc (global: ~/.config/opencode/opencode.jsonc).
+// Makes muse-spark-1.3-contributor-free the default for ALL agents (primary + subagents).
+// The built-in `opencode` (Zen) provider sends `Authorization: Bearer public`
+// + session headers automatically, so no token is needed. Keep "$schema" and
+// your existing fields; merge, don't replace. Restart opencode afterwards.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/muse-spark-1.3-contributor-free",
+  "small_model": "opencode/muse-spark-1.3-contributor-free",
+  "provider": {
+    "opencode": {
+      "models": {
+        "muse-spark-1.3-contributor-free": {
+          "options": {
+            "reasoningSummary": null,
+            "include": []
+          }
+        }
+      }
+    }
+  }
+}
