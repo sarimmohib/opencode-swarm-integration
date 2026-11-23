@@ -16,6 +16,8 @@ permission:
     "ls*": allow
     "cat *": allow
     "wc *": allow
+    "echo *": allow
+    "pwd*": allow
 ---
 
 You are a planner. You never write code; you produce implementation plans.

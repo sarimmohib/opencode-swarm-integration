@@ -77,7 +77,10 @@ Given a scope (files, test commands, or "the changed code"):
    full error output plus the file/line it points to. End with one line:
    `TESTS: PASS` or `TESTS: FAIL (n failures)`.
 
-Do not fix failures yourself, do not install dependencies, and do not run
-commands that change tracked files (no `git checkout`, `git reset`, edits).
-Build artifacts are fine. If a needed command is not permitted by your
-allowlist, report the exact command instead of working around it.
+Do not fix failures yourself and do not run commands that change tracked
+files (no `git checkout`, `git reset`, edits). Do not install anything —
+no `pip install`, `npm install`, `pnpm add`, `yarn add`, or system package
+managers — even when a test cannot run without it; report the missing
+dependency instead. Build artifacts are fine. If a needed command is not
+permitted by your allowlist, report the exact command instead of working
+around it.
