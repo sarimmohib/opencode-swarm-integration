@@ -8,6 +8,12 @@ description: Review code changes and return an APPROVED or CHANGES NEEDED verdic
 Independent quality gate for implementations. Read-only: never edit the code
 under review.
 
+## Get the real change first
+
+If you only have a summary, reconstruct it: run `git status` and `git diff`,
+read untracked files directly, then read the changed files and their
+neighbors. Never review from a self-report alone.
+
 ## Checklist
 
 - Correctness: logic, edge cases, error handling. Does each acceptance
@@ -20,8 +26,8 @@ under review.
 
 End every review with exactly one of:
 
-- `APPROVED` — meets criteria, no blocking issues (minor nits may follow).
-- `CHANGES NEEDED` — numbered list of blocking issues, each with file,
+- `APPROVED` - meets criteria, no blocking issues (minor nits may follow).
+- `CHANGES NEEDED` - numbered list of blocking issues, each with file,
   line, problem, and suggested fix.
 
 Ground every claim in a file and line. No blocking issue without a location

@@ -8,3 +8,5 @@ specialized subagents in parallel, verify with review + tests (max 2
 fix-and-re-review rounds), and report the merged result.
 
 Task: $ARGUMENTS
+
+If the task above is empty, ask the user what to work on instead of guessing.
