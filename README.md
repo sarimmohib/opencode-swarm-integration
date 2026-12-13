@@ -1,8 +1,8 @@
 # opencode Swarm Integration
 
-Multi-agent swarm kit for [opencode](https://opencode.ai): one orchestrator primary agent, four specialized subagents, three skills, and a `/team` command. Inspired by Kimi's **Agent Swarm**, CrewAI's hierarchical crews, ZCode's subagents, and NVIDIA's supervisor/expert pattern — implemented with opencode's **native** subagents (no extra frameworks, no extra dependencies).
+A multi-agent swarm kit for [opencode](https://opencode.ai): one orchestrator primary agent, four specialized subagents, three skills, and a `/team` command. It takes inspiration from Kimi's **Agent Swarm**, CrewAI's hierarchical crews, ZCode's subagents, and NVIDIA's supervisor/expert pattern — but it's built on opencode's **native** subagents, so there are no extra frameworks or dependencies to install.
 
-Works with **any provider/model**. Default: every agent **inherits your current session model** (no `model:` pins), so the orchestrator and subagents run whatever you're running. The installers can optionally pin models per role.
+It works with **any provider/model**. By default, every agent **inherits your current session model** (there are no `model:` pins), so the orchestrator and subagents run whatever you're running. The installers can optionally pin models per role if you want to.
 
 > Parallel workers consume tokens in parallel. The kit adds no dependencies or service fees, but it is not free of model usage: on metered plans a `/team` run costs more than a single-agent run.
 
@@ -56,7 +56,7 @@ powershell -ExecutionPolicy Bypass -File "$env:TEMP\opencode-swarm-integration\i
 # -Variant, -Project, -Dir, -ConfigDir, -Uninstall
 ```
 
-Both installers copy the kit to a temp dir, edit the pins there, then install, so the clone itself is never modified.
+Both installers copy the kit to a temp dir, edit the pins there, then install — so the clone itself is never modified.
 
 Then:
 
@@ -72,7 +72,7 @@ Then:
    opencode debug agents
    ```
 
-Manual install (no script): copy `agents/*.md`, `skills/*/`, and `commands/*.md` into the config dir. The global config dir is `$OPENCODE_CONFIG_DIR`, else `$XDG_CONFIG_HOME/opencode`, else `~/.config/opencode` (Windows: `%USERPROFILE%\.config\opencode`). Project-scoped instead? Use `.opencode/` in the repo; project config overrides global. Skills may also live outside the config dir via the config's skills paths entry (`skills.paths` in 1.x; the key differs in 2.x). Agents and commands **must** live in the config dirs.
+Manual install (no script): copy `agents/*.md`, `skills/*/`, and `commands/*.md` into the config dir. The global config dir is `$OPENCODE_CONFIG_DIR`, else `$XDG_CONFIG_HOME/opencode`, else `~/.config/opencode` (Windows: `%USERPROFILE%\.config\opencode`). Want it project-scoped instead? Use `.opencode/` in the repo; project config overrides global. Skills may also live outside the config dir via the config's skills paths entry (`skills.paths` in 1.x; the key differs in 2.x). Agents and commands **must** live in the config dirs.
 
 ## Usage
 
@@ -118,7 +118,7 @@ The kit uses 1.x field names. opencode 2.x translates them, but the two formats 
 ## Notes
 
 - **Free-tier (Zen) users:** you need nothing — inherit mode picks up your session model automatically (including variants like `xhigh`). No token needed; the built-in provider sends `Bearer public` + session headers itself. Prefer `--subagent-model` with a light model if you want to spare quota on workers.
-- **Least privilege:** planner and reviewer deny non-inspection bash commands; the tester allows common test/build/lint commands and **asks** for anything else; the coder has full bash by design. The bash tool itself stays available to every agent (see the gotcha below). Command allowlists are best-effort, not a sandbox — a prompt-injected command that matches an allowed prefix, or a shell redirection on an otherwise allowed command, can still write. That is why the orchestrator treats worker output as data and the reviewer/tester are instructed to report rather than improvise.
+- **Least privilege:** planner and reviewer deny non-inspection bash commands; the tester allows common test/build/lint commands and **asks** for anything else; the coder has full bash by design. The bash tool itself stays available to every agent (see the gotcha below). Command allowlists are best-effort, not a sandbox — a prompt-injected command that matches an allowed prefix, or a shell redirection on an otherwise allowed command, can still write. That's why the orchestrator treats worker output as data and the reviewer/tester are told to report rather than improvise.
 - The reviewer reconstructs the change from `git status`/`git diff` itself instead of trusting the coder's summary.
 
 ## ⚠️ Known gotcha (Zen free tier, opencode 1.18.31)
